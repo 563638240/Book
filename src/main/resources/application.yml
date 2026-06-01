@@ -1,0 +1,67 @@
+server:
+  port: 80
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+  tomcat:
+    uri-encoding: UTF-8
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/nuist?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&useSSL=false&alowPublicKeyRetrieval=true
+    username: root
+    password: admin123
+    # springboot3.x默认使用HikariCP连接池 可以不需要单独配置数据库连接池
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 100MB
+  thymeleaf:
+    cache: false
+    encoding: UTF-8
+    mode: HTML5
+    prefix: classpath:/templates/
+    suffix: .html
+mybatis:
+  # mapper接口所对应的xml文件的位置
+  # classpath 表示相对目录参照resources目录
+  # mapper/*.xml表示匹配resource/mapper目录下的所有xml文件
+  mapper-locations: classpath:mapper/*.xml
+  # 配置实体类的包名 后续使用实体类的时候 可以省略包名前缀
+  type-aliases-package: com.nuist.spring.entity
+  # mybatis核心配置
+  configuration:
+    # 开启驼峰命名自动映射 默认是false
+    map-underscore-to-camel-case: true
+    # 开启sql日志(开发环境开启 生产环境关闭)
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    # 开启全局缓存 默认为true 一般不必修改
+    cache-enabled: true
+    # 延迟加载开关 默认false 按需开启
+    lazy-loading-enabled: false
+    # 当没有为参数指定JDBC类型的时候 控制的默认jdbc类型
+    jdbc-type-for-null: 'NULL'
+    # 允许批量操作返回受影响行数
+    default-executor-type: simple
+
+#  分页插件PageHelper配置
+pagehelper:
+  # 指定数据库方言 分页插件会自动识别数据库类型 此选项可以不配置
+  # helper-dialect: mysql
+  # 分页合理化参数 pageNum <=0 自动查询第一页 当pageNum > 总页数 自动查询最后一页
+  reasonable: true
+  # 支持通过Mapper接口参数传递分页参数(默认false)
+  support-methods-arguments: true
+  # 分页参数名配置
+  params: count=countSql
+  # 当页码<=0的时候 自动设置为1
+  auto-runtime-dialect: true
+# 日志选项
+logging:
+  level:
+    # 将mybatis sql日志级别设定为DEBUG级别 可以在日志中看到所有执行的sql语句
+    com.nuist.spring.mapper: DEBUG
